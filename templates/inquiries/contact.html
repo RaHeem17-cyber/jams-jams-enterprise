@@ -1,0 +1,114 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Contact Us | Jams & Jams Global Services{% endblock %}
+
+{% block content %}
+
+<section class="inquiry-hero contact-hero">
+    <div class="container">
+        <span class="section-label">GET IN TOUCH</span>
+        <h1>Let's Start a Conversation</h1>
+        <p>
+            Have a question or need more information?
+            We'd love to hear from you.
+        </p>
+    </div>
+</section>
+
+<section class="inquiry-section contact-section">
+    <div class="container">
+        <div class="row g-5 align-items-stretch">
+
+            <div class="col-lg-5">
+                <aside class="contact-info-panel">
+                    <span class="contact-panel-label">CONTACT INFORMATION</span>
+                    <h2>We're Ready to Hear From You</h2>
+
+                    <p class="contact-info-intro">
+                        Reach out to discuss your aluminium,
+                        glass fabrication or interior design needs.
+                    </p>
+
+                    <div class="contact-detail">
+                        <span class="contact-detail-icon" aria-hidden="true">@</span>
+                        <div>
+                            <h5>Email</h5>
+                            <p>
+                                <a href="mailto:raheemraji360@gmail.com">
+                                    raheemraji360@gmail.com
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <span class="contact-detail-icon" aria-hidden="true">02</span>
+                        <div>
+                            <h5>Phone</h5>
+                            <p>
+                                <a href="tel:+23491366880841">
+                                    +234 08129232027
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <span class="contact-detail-icon" aria-hidden="true">03</span>
+                        <div>
+                            <h5>Location</h5>
+                            <p>Lagos, Nigeria</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="inquiry-form-card contact-form-card">
+
+                    <span class="contact-form-kicker">SEND AN ENQUIRY</span>
+                    <h3>Send Us a Message</h3>
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-success" role="status">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="POST" class="contact-form">
+                        <div hidden>{% csrf_token %}</div>
+
+                        {% for field in form %}
+                            <div class="contact-field contact-field-{{ field.name }}">
+                                <label class="form-label"
+                                       for="{{ field.id_for_label }}">
+                                    {{ field.label }}
+                                </label>
+
+                                {{ field }}
+
+                                {% for error in field.errors %}
+                                    <div class="contact-field-error">
+                                        {{ error }}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+
+                        <button type="submit" class="btn btn-gold contact-submit">
+                            <span>Send Message</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

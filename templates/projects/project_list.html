@@ -1,0 +1,237 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Our Projects | Jams & Jams Global Services
+{% endblock %}
+
+{% block content %}
+
+<!-- PORTFOLIO HERO -->
+
+<section class="portfolio-hero">
+    <div class="container">
+
+        <span class="section-label">OUR WORK</span>
+
+        <h1>Projects That Reflect Our <span>Craftsmanship.</span></h1>
+
+        <p>
+            Explore our portfolio of aluminium and glass
+            solutions.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- FEATURED PROJECTS -->
+
+{% if featured_projects %}
+
+<section class="section-padding featured-section">
+
+    <div class="container">
+
+        <div class="mb-5">
+            <span class="section-label">OUR HIGHLIGHTS</span>
+            <h2 class="section-heading">
+                Featured <span>Projects</span>
+            </h2>
+        </div>
+
+        <div class="row g-4">
+
+            {% for project in featured_projects %}
+
+            <div class="col-md-6">
+
+                <a
+                    href="{% url 'project_detail' project.slug %}"
+                    class="project-link"
+                >
+
+                    <div class="project-card featured-project-card">
+
+                        {% if project.image %}
+
+                            <img
+                                src="{{ project.image.url }}"
+                                alt="{{ project.title }}"
+                                class="project-image"
+                            >
+
+                        {% else %}
+
+                            <div class="project-placeholder featured-project-placeholder">
+                                <span>{{ project.title }}</span>
+                            </div>
+
+                        {% endif %}
+
+                        <div class="project-overlay">
+
+                            <span class="featured-label">
+                                FEATURED PROJECT
+                            </span>
+
+                            <h3>{{ project.title }}</h3>
+
+                            <p>{{ project.location }}</p>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<!-- ALL PROJECTS -->
+
+<section class="portfolio-listing section-padding">
+
+    <div class="container">
+
+        <div class="portfolio-listing-heading">
+            <div>
+                <span class="section-label">OUR PORTFOLIO</span>
+                <h2>Explore Our <span>Projects</span></h2>
+            </div>
+
+            <form method="GET" action="{% url 'project_list' %}" class="project-search-form">
+                <label class="visually-hidden" for="project-search">Search projects by name or location</label>
+            <input
+                type="search"
+                id="project-search"
+                name="q"
+                class="form-control"
+                placeholder="Search projects by name or location..."
+                value="{{ search_query }}"
+            >
+                <button type="submit" class="btn btn-gold">
+                    Search
+                </button>
+            </form>
+        </div>
+
+
+        <div class="row g-4">
+
+            {% for project in projects %}
+
+            <div class="col-md-6 col-lg-4">
+
+                <a
+                    href="{% url 'project_detail' project.slug %}"
+                    class="project-link"
+                >
+
+                    <article class="portfolio-card">
+                        <div class="portfolio-card-media">
+                            {% if project.image %}
+                                <img
+                                    src="{{ project.image.url }}"
+                                    alt="{{ project.title }}"
+                                    class="portfolio-image"
+                                >
+                            {% else %}
+                                <div class="project-placeholder portfolio-placeholder">
+                                    <span>{{ project.title }}</span>
+                                </div>
+                            {% endif %}
+                            <span class="portfolio-media-label">PROJECT</span>
+                        </div>
+
+                        <div class="portfolio-card-content">
+                            <span class="portfolio-location">{{ project.location }}</span>
+                            <h3>{{ project.title }}</h3>
+                            <p>{{ project.description|truncatewords:18 }}</p>
+                            <span class="project-read-more">
+                                <span>View project</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </span>
+                        </div>
+
+                    </article>
+
+                </a>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12 text-center portfolio-empty">
+
+                <span class="section-label">PORTFOLIO</span>
+                <h4>Our portfolio is being updated.</h4>
+
+                <p>Please check back soon.</p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+{% if page_obj.has_other_pages %}
+
+<nav class="project-pagination" aria-label="Projects pagination">
+
+    <ul class="pagination justify-content-center mt-5">
+
+        {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link"
+                   href="?q={{ search_query|urlencode }}&page={{ page_obj.previous_page_number }}">
+                    Previous
+                </a>
+            </li>
+        {% endif %}
+
+        {% for number in page_obj.paginator.page_range %}
+
+            <li class="page-item {% if page_obj.number == number %}active{% endif %}">
+
+                <a class="page-link"
+                   href="?q={{ search_query|urlencode }}&page={{ number }}">
+                    {{ number }}
+                </a>
+
+            </li>
+
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link"
+                   href="?q={{ search_query|urlencode }}&page={{ page_obj.next_page_number }}">
+                    Next
+                </a>
+            </li>
+        {% endif %}
+
+    </ul>
+
+</nav>
+
+{% endif %}
+
+
+    </div>
+
+</section>
+
+{% endblock %}

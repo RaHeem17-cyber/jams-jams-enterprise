@@ -1,0 +1,152 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Our Services | Jams & Jams Global Services
+{% endblock %}
+
+{% block content %}
+
+<section class="services-hero">
+    <div class="container">
+        <span class="section-label">WHAT WE OFFER</span>
+
+        <h1>Our Services</h1>
+
+        <p>
+            Innovative aluminium and glass solutions,
+            crafted with precision and attention to detail.
+        </p>
+    </div>
+</section>
+
+
+<section class="services-catalog section-padding">
+    <div class="container">
+
+        <div class="services-catalog-heading">
+            <div>
+                <span class="section-label">MADE FOR YOUR SPACE</span>
+                <h2>Explore our capabilities</h2>
+            </div>
+
+            <form method="GET" action="{% url 'service_list' %}" class="service-search-form">
+                <label class="visually-hidden" for="service-search">Search our services</label>
+                <input
+                    type="search"
+                    id="service-search"
+                    name="q"
+                    class="form-control"
+                    placeholder="Search services..."
+                    value="{{ search_query }}"
+                >
+                <button type="submit" class="btn btn-gold">
+                    Search
+                </button>
+            </form>
+        </div>
+
+
+        <div class="row g-4">
+
+            {% for service in services %}
+
+                <div class="col-md-6 col-lg-4">
+
+                    <article class="dynamic-service-card">
+
+                        <div class="service-card-media">
+                            {% if service.image %}
+                                <img
+                                    src="{{ service.image.url }}"
+                                    alt="{{ service.name }}"
+                                    class="service-image"
+                                >
+                                <span class="service-media-label">Jams &amp; Jams</span>
+                            {% else %}
+                                <div class="service-image-placeholder">
+                                    <span>JAMS <b>&amp;</b> JAMS</span>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="service-card-content">
+                            <span class="service-card-kicker">ALUMINIUM &amp; GLASS</span>
+                            <h3>{{ service.name }}</h3>
+
+                            <p>{{ service.description|truncatewords:18 }}</p>
+
+                            <a href="{% url 'service_detail' service.slug %}"
+                               class="service-card-link">
+                                <span>Learn more</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            {% empty %}
+
+                <div class="col-12 text-center">
+                    <h4>No services available yet.</h4>
+
+                    <p>
+                        Please check back soon.
+                    </p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        
+{% if page_obj.has_other_pages %}
+
+<nav class="service-pagination" aria-label="Services pagination">
+
+    <ul class="pagination justify-content-center mt-5">
+
+        {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link"
+                   href="?q={{ search_query|urlencode }}&page={{ page_obj.previous_page_number }}">
+                    Previous
+                </a>
+            </li>
+        {% endif %}
+
+        {% for number in page_obj.paginator.page_range %}
+
+            <li class="page-item {% if page_obj.number == number %}active{% endif %}">
+
+                <a class="page-link"
+                   href="?q={{ search_query|urlencode }}&page={{ number }}">
+                    {{ number }}
+                </a>
+
+            </li>
+
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link"
+                   href="?q={{ search_query|urlencode }}&page={{ page_obj.next_page_number }}">
+                    Next
+                </a>
+            </li>
+        {% endif %}
+
+    </ul>
+
+</nav>
+
+{% endif %}
+
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,90 @@
+
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dashboard_content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2>Quotation Management</h2>
+        <p class="text-muted">Manage customer quotations.</p>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Service</th>
+                        <th>Amount (NGN)</th>
+                        <th>Status</th>
+                        <th>Valid Until</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for quotation in quotations %}
+                    <tr>
+                        <td>#{{ quotation.id }}</td>
+
+                        <td>
+                            {{ quotation.inquiry.customer.full_name }}
+                        </td>
+
+                        <td>
+                            {% if quotation.inquiry.service %}
+                                {{ quotation.inquiry.service.name }}
+                            {% else %}
+                                General Enquiry
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            ₦{{ quotation.amount|floatformat:2 }}
+                        </td>
+
+                        <td>
+                            <span class="badge bg-secondary">
+                                {{ quotation.get_status_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ quotation.valid_until|default:"Not specified" }}
+                        </td>
+
+                        <td>
+                            <a href="{% url 'dashboard_quotation_update' quotation.pk %}"
+                               class="btn btn-sm btn-primary">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'dashboard_quotation_delete' quotation.pk %}"
+                               class="btn btn-sm btn-danger">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center py-4">
+                            No quotations have been created yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

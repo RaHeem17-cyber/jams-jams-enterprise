@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enquiry Confirmation</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#f3f5f7; font-family:Arial, sans-serif;">
+
+    <table width="100%" cellpadding="0" cellspacing="0" style="padding:40px 15px;">
+        <tr>
+            <td align="center">
+
+                <table width="600" cellpadding="0" cellspacing="0"
+                    style="max-width:600px; background:#ffffff; border-radius:8px; overflow:hidden;">
+
+                    <tr>
+                        <td style="background:#172b3a; padding:30px; text-align:center;">
+
+                            <h1 style="color:#ffffff; margin:0; font-size:25px;">
+                                JAMS & JAMS
+                            </h1>
+
+                            <p style="color:#d4a84f; margin:8px 0 0;">
+                                GLOBAL SERVICES
+                            </p>
+
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding:35px 30px; color:#333333;">
+
+                            <h2 style="color:#172b3a;">
+                                Thank You, {{ customer.full_name }}!
+                            </h2>
+
+                            <p style="line-height:1.8;">
+                                We appreciate your interest in Jams & Jams
+                                Global Services.
+                            </p>
+
+                            <p style="line-height:1.8;">
+                                Your {% if inquiry.inquiry_type == 'quote' %}
+                                quotation request
+                                {% else %}
+                                enquiry
+                                {% endif %}
+                                has been successfully received.
+                            </p>
+
+                            <table width="100%" cellpadding="12"
+                                style="background:#f3f5f7; margin:25px 0;">
+
+                                <tr>
+                                    <td>
+                                        <strong>Reference Number:</strong>
+                                        #{{ inquiry.id }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <strong>Service:</strong>
+                                        {{ inquiry.service|default:"Not specified" }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <strong>Submission Type:</strong>
+                                        {{ inquiry.get_inquiry_type_display }}
+                                    </td>
+                                </tr>
+
+                            </table>
+
+                            <p style="line-height:1.8;">
+                                Our team will review your submission and
+                                contact you as soon as possible.
+                            </p>
+
+                            <p style="line-height:1.8;">
+                                Thank you for choosing us.
+                            </p>
+
+                            <p style="margin-top:30px;">
+                                Best regards,<br>
+                                <strong>Jams & Jams Global Services</strong>
+                            </p>
+
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="background:#172b3a; padding:22px; text-align:center;">
+
+                            <p style="color:#ffffff; margin:5px;">
+                                Where creativity meets craftsmanship.
+                            </p>
+
+                            <p style="color:#cccccc; font-size:12px;">
+                                Lagos, Nigeria
+                            </p>
+
+                            <p style="color:#cccccc; font-size:12px;">
+                                raheemraji360@gmail.com
+                            </p>
+
+                        </td>
+                    </tr>
+
+                </table>
+
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

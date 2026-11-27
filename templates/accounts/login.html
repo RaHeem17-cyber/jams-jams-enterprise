@@ -1,0 +1,96 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Staff Login | Jams & Jams
+{% endblock %}
+
+{% block content %}
+
+<section class="login-section">
+
+    <div class="login-shell">
+        <aside class="login-visual">
+            <div class="login-visual-top">
+                <span class="login-brand-mark">J<span>&amp;</span>J</span>
+                <span class="login-brand-name">Jams &amp; Jams<br>Global Services</span>
+            </div>
+
+            <div class="login-visual-copy">
+                <span class="login-eyebrow">Spaces shaped with purpose</span>
+                <h2>Craftsmanship<br>you can <span>see.</span></h2>
+                <p>Thoughtful design. Lasting quality. A better way to build.</p>
+            </div>
+
+            <div class="login-visual-footer">
+                <span></span>
+                Aluminium <b>/</b> Glass <b>/</b> Design
+            </div>
+        </aside>
+
+        <div class="login-panel">
+            <div class="login-card">
+                <span class="login-eyebrow">Staff portal</span>
+                <h1>Welcome back</h1>
+                <p class="login-intro">Sign in to continue to your dashboard.</p>
+
+                {% if form.errors %}
+                    <div class="alert alert-danger" role="alert">
+                        Your username or password is incorrect. Please try again.
+                    </div>
+                {% endif %}
+
+                {% if next %}
+                    <p class="login-notice">
+                        Please sign in to continue to the requested page.
+                    </p>
+                {% endif %}
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="login-field">
+                        <label class="form-label" for="login-username">Username</label>
+                        <input
+                            type="text"
+                            name="username"
+                            id="login-username"
+                            class="form-control"
+                            placeholder="Your username"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                    <div class="login-field">
+                        <label class="form-label" for="login-password">Password</label>
+                        <input
+                            type="password"
+                            name="password"
+                            id="login-password"
+                            class="form-control"
+                            placeholder="Your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <input type="hidden" name="next" value="{{ next }}">
+
+                    <button type="submit" class="btn btn-gold login-submit w-100">
+                        <span>Sign in</span>
+                        <span class="login-submit-arrow" aria-hidden="true">&rarr;</span>
+                    </button>
+                </form>
+
+                <p class="login-secure-note">
+                    <span aria-hidden="true"></span>
+                    Secure access for authorised staff
+                </p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

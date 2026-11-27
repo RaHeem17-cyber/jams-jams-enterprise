@@ -1,0 +1,40 @@
+
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dashboard_content %}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <h3>Delete Quotation</h3>
+
+        <p>
+            Are you sure you want to delete quotation
+            <strong>#{{ quotation.id }}</strong>
+            for
+            <strong>
+                {{ quotation.inquiry.customer.full_name }}
+            </strong>?
+        </p>
+
+        <p class="text-muted">
+            This action cannot be undone.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-danger">
+                Yes, Delete Quotation
+            </button>
+
+            <a href="{% url 'dashboard_quotation_list' %}"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

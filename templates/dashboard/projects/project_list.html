@@ -1,0 +1,110 @@
+
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Projects Management | Jams & Jams{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2>Projects Management</h2>
+        <p class="text-muted">Manage the company's project portfolio.</p>
+    </div>
+
+    <a href="{% url 'dashboard_project_create' %}"
+       class="btn btn-primary">
+        + Add New Project
+    </a>
+</div>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-success">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Project</th>
+                        <th>Location</th>
+                        <th>Services</th>
+                        <th>Featured</th>
+                        <th>Completion Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for project in projects %}
+                    <tr>
+                        <td>
+                            <strong>{{ project.title }}</strong>
+                        </td>
+
+                        <td>{{ project.location }}</td>
+
+                        <td>
+                            {% for service in project.services.all %}
+                                <span class="badge bg-secondary">
+                                    {{ service.name }}
+                                </span>
+                            {% empty %}
+                                <span class="text-muted">None</span>
+                            {% endfor %}
+                        </td>
+
+                        <td>
+                            {% if project.is_featured %}
+                                <span class="badge bg-success">Featured</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Regular</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if project.completion_date %}
+                                {{ project.completion_date|date:"d M Y" }}
+                            {% else %}
+                                Not specified
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <a href="{% url 'dashboard_project_update' project.pk %}"
+                               class="btn btn-sm btn-outline-primary">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'dashboard_project_delete' project.pk %}"
+                               class="btn btn-sm btn-outline-danger">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">
+                            No projects have been added yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

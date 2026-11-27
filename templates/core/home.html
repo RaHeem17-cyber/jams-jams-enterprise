@@ -1,0 +1,318 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Home | Jams & Jams Global Services
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-75">
+
+            <div class="col-lg-8 hero-content">
+
+                <span class="hero-label">
+                    ALUMINIUM & GLASS FABRICATION
+                </span>
+
+                <h1>
+                    Where Creativity Meets
+                    <span>Craftsmanship.</span>
+                </h1>
+
+                <p class="hero-description">
+                    We transform ideas into beautifully crafted spaces
+                    through innovative aluminium and glass solutions,
+                    technical expertise and attention to detail.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="#services" class="btn btn-brand btn-lg">
+                        Explore Our Services
+                    </a>
+
+                    <a href="#about" class="btn btn-outline-light btn-lg">
+                        Discover Our Company
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- INTRODUCTION SECTION -->
+<section class="section-padding" id="about">
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <span class="section-label">WHO WE ARE</span>
+
+                <h2 class="section-heading">
+                    Creating Spaces With
+                    <span>Purpose and Precision.</span>
+                </h2>
+            </div>
+
+            <div class="col-lg-6">
+                <p class="section-description">
+                    Jams & Jams Global Services is an aluminium and glass
+                    fabrication company based in Lagos, Nigeria.
+
+                    We specialise in delivering tailored solutions that
+                    combine modern designs, quality materials and
+                    craftsmanship.
+                </p>
+
+                <p class="section-description">
+                    From concept creation to installation and after-sale
+                    support, we work closely with our clients to bring
+                    their ideas to life.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SERVICES SECTION -->
+<section class="services-section section-padding" id="services">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="section-label">WHAT WE DO</span>
+
+            <h2 class="section-heading">
+                Our Core <span>Services</span>
+            </h2>
+
+            <p class="section-description mx-auto">
+                Explore our range of aluminium, glass and interior
+                solutions.
+            </p>
+        </div>
+
+    <div class="row g-4">
+
+        {% for service in services %}
+
+        <div class="col-md-6 col-lg-4">
+
+        <div class="service-card h-100">
+
+            {% if service.image %}
+                <img
+                    src="{{ service.image.url }}"
+                    alt="{{ service.name }}"
+                    class="img-fluid"
+                >
+            {% else %}
+                <div class="service-placeholder">
+                    <span>Jams & Jams</span>
+                </div>
+            {% endif %}
+
+            <div class="p-3">
+                <h5>{{ service.name }}</h5>
+
+                <p>
+                    {{ service.description|truncatewords:20 }}
+                </p>
+
+                <a href="{% url 'service_list' %}">
+                    Explore Services
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="col-12 text-center">
+        <p>Our services will be available here soon.</p>
+    </div>
+
+    {% endfor %}
+
+    </div>
+
+    </div>
+</section>
+
+
+<section class="featured-projects-section py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2>Our Featured Projects</h2>
+
+            <p>
+                Explore some of the projects showcased by
+                Jams & Jams Global Services.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            {% for project in featured_projects %}
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="project-card h-100">
+
+                    {% if project.image %}
+                        <img
+                            src="{{ project.image.url }}"
+                            alt="{{ project.title }}"
+                            class="img-fluid"
+                        >
+                    {% else %}
+                        <div class="project-placeholder">
+                            Project Image
+                        </div>
+                    {% endif %}
+
+                    <div class="p-3">
+
+                        <h5>{{ project.title }}</h5>
+
+                        <p>
+                            {{ project.description|truncatewords:18 }}
+                        </p>
+
+                        <p>
+                            <strong>Location:</strong>
+                            {{ project.location }}
+                        </p>
+
+                        <a href="{% url 'project_detail' project.slug %}">
+                            View Project
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12 text-center">
+                <p>
+                    Our featured projects will be displayed here soon.
+                </p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'project_list' %}" class="btn btn-gold">
+                View All Projects
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROCESS SECTION -->
+<section class="section-padding">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="section-label">HOW WE WORK</span>
+
+            <h2 class="section-heading">
+                From Concept to <span>Completion</span>
+            </h2>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4 col-lg-2">
+                <div class="process-card">
+                    <span>01</span>
+                    <h5>Concept Creation</h5>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-2">
+                <div class="process-card">
+                    <span>02</span>
+                    <h5>Fabrication</h5>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-2">
+                <div class="process-card">
+                    <span>03</span>
+                    <h5>Assembly</h5>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-2">
+                <div class="process-card">
+                    <span>04</span>
+                    <h5>Quality Checks</h5>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-2">
+                <div class="process-card">
+                    <span>05</span>
+                    <h5>Installation</h5>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-2">
+                <div class="process-card">
+                    <span>06</span>
+                    <h5>After-Sale Support</h5>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="cta-section section-padding">
+    <div class="container text-center">
+
+        <span class="section-label">LET'S BUILD SOMETHING</span>
+
+        <h2>
+            Have a Project in Mind?
+        </h2>
+
+        <p>
+            Let's discuss your requirements and explore the right
+            aluminium and glass solutions for your space.
+        </p>
+
+        <a href="mailto:jamsandjamsglobalservices@gmail.com"
+           class="btn btn-brand btn-lg">
+            Contact Our Team
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

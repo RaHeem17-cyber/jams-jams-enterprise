@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Customer Enquiry</title>
+</head>
+
+<body style="margin:0; padding:0; background:#f3f5f7; font-family:Arial, sans-serif;">
+
+    <table width="100%" cellpadding="0" cellspacing="0" style="padding:40px 15px;">
+        <tr>
+            <td align="center">
+
+                <table width="600" cellpadding="0" cellspacing="0"
+                    style="max-width:600px; background:#ffffff;">
+
+                    <tr>
+                        <td style="background:#172b3a; padding:25px; text-align:center;">
+
+                            <h2 style="color:#ffffff; margin:0;">
+                                JAMS & JAMS GLOBAL SERVICES
+                            </h2>
+
+                            <p style="color:#d4a84f;">
+                                ADMINISTRATION NOTIFICATION
+                            </p>
+
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding:30px; color:#333333;">
+
+                            <h2 style="color:#172b3a;">
+                                New Customer Submission
+                            </h2>
+
+                            <p>
+                                A new customer submission has been received
+                                through the company website.
+                            </p>
+
+                            <h3>Customer Information</h3>
+
+                            <table width="100%" cellpadding="10"
+                                style="background:#f3f5f7;">
+
+                                <tr>
+                                    <td><strong>Name:</strong></td>
+                                    <td>{{ customer.full_name }}</td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong>Email:</strong></td>
+                                    <td>{{ customer.email }}</td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong>Phone:</strong></td>
+                                    <td>{{ customer.phone }}</td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong>Company:</strong></td>
+                                    <td>{{ customer.company_name|default:"Not provided" }}</td>
+                                </tr>
+
+                            </table>
+
+                            <h3>Submission Details</h3>
+
+                            <p>
+                                <strong>Reference:</strong> #{{ inquiry.id }}
+                            </p>
+
+                            <p>
+                                <strong>Type:</strong>
+                                {{ inquiry.get_inquiry_type_display }}
+                            </p>
+
+                            <p>
+                                <strong>Service:</strong>
+                                {{ inquiry.service|default:"Not specified" }}
+                            </p>
+
+                            <p>
+                                <strong>Date:</strong>
+                                {{ inquiry.created_at|date:"d M Y, H:i" }}
+                            </p>
+
+                            <h3>Customer Message</h3>
+
+                            <div style="background:#f3f5f7; padding:15px; line-height:1.7;">
+                                {{ inquiry.message|linebreaks }}
+                            </div>
+
+                            <p style="margin-top:25px;">
+                                Please log in to the administration dashboard
+                                to review and manage this submission.
+                            </p>
+
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="background:#172b3a; padding:20px; text-align:center;">
+                            <p style="color:#ffffff; margin:0;">
+                                Where creativity meets craftsmanship.
+                            </p>
+                        </td>
+                    </tr>
+
+                </table>
+
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

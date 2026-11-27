@@ -1,0 +1,60 @@
+
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}{{ page_title }} | Jams & Jams{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="mb-4">
+    <h2>{{ page_title }}</h2>
+    <p class="text-muted">
+        Provide the project details below.
+    </p>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="text-muted">
+                            {{ field.help_text }}
+                        </small>
+                    {% endif %}
+
+                    {% if field.errors %}
+                        <div class="text-danger small">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary">
+                Save Project
+            </button>
+
+            <a href="{% url 'dashboard_project_list' %}"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

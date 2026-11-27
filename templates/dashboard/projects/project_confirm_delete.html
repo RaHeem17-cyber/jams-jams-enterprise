@@ -1,0 +1,38 @@
+
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Delete Project | Jams & Jams{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+
+        <h2>Delete Project</h2>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ project.title }}</strong>?
+        </p>
+
+        <p class="text-danger">
+            This action cannot be undone.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-danger">
+                Yes, Delete Project
+            </button>
+
+            <a href="{% url 'dashboard_project_list' %}"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

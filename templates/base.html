@@ -1,0 +1,174 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Jams & Jams Global Services{% endblock %}</title>
+
+    <meta name="description" content="Jams & Jams Global Services - Where creativity meets craftsmanship. Aluminium and glass fabrication in Lagos, Nigeria.">
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Our custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=project-detail-1">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+<nav class="navbar navbar-expand-lg navbar-dark main-navbar sticky-top">
+    <div class="container">
+
+        <!-- Company Brand -->
+        <a class="navbar-brand" href="{% url 'home' %}">
+            <span class="brand-name">JAMS & JAMS</span>
+            <small class="brand-subtitle">GLOBAL SERVICES</small>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navigation Links -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+                       href="{% url 'home' %}">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}"
+                       href="{% url 'about' %}">
+                        About Us
+                    </a>
+                </li>
+
+                <!-- Services Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle {% if request.resolver_match.url_name == 'service_list' %}active{% endif %}"
+                       href="#"
+                       role="button"
+                       data-bs-toggle="dropdown"
+                       aria-expanded="false">
+                        Services
+                    </a>
+
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item"
+                               href="{% url 'service_list' %}">
+                                All Services
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'project_list' or request.resolver_match.url_name == 'project_detail' %}active{% endif %}"
+                       href="{% url 'project_list' %}">
+                        Projects
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'process' %}active{% endif %}"
+                       href="{% url 'process' %}">
+                        Our Process
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}"
+                       href="{% url 'contact' %}">
+                        Contact
+                    </a>
+                </li>
+
+                <li class="nav-item ms-lg-3">
+                    <a class="btn btn-gold navbar-quote-btn"
+                       href="{% url 'request_quote' %}">
+                        Request a Quote
+                    </a>
+                </li>
+
+                {% if user.is_authenticated %}
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline-danger">
+            Logout
+        </button>
+    </form>
+{% endif %}
+
+            </ul>
+
+        </div>
+
+    </div>
+</nav>
+
+
+    <!-- Page content goes here -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container py-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h5 class="fw-bold">Jams & Jams Global Services</h5>
+                    <p class="mb-0">Where creativity meets craftsmanship.</p>
+                </div>
+
+                <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                    <p class="mb-0">
+                        Lagos, Nigeria
+                    </p>
+                    <p class="mb-0">
+                        jamsandjamsglobalservices@gmail.com
+                    </p>
+                </div>
+            </div>
+
+            <hr class="footer-divider">
+
+            <p class="text-center mb-0 small">
+                &copy; {% now "Y" %} Jams & Jams Global Services.
+                All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Our custom JavaScript -->
+    <script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>

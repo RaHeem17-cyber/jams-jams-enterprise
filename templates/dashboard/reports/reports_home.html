@@ -1,0 +1,117 @@
+
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}
+Business Reports | Jams & Jams
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="mb-4">
+    <h2>Business Reports</h2>
+    <p class="text-muted">
+        Generate and download company business reports.
+    </p>
+</div>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+
+        <h5 class="mb-3">Select Reporting Period</h5>
+
+        <form method="GET" class="row g-3">
+
+            <div class="col-md-5">
+                <label class="form-label">Start Date</label>
+                <input
+                    type="date"
+                    name="start_date"
+                    class="form-control"
+                    value="{{ start_date }}"
+                >
+            </div>
+
+            <div class="col-md-5">
+                <label class="form-label">End Date</label>
+                <input
+                    type="date"
+                    name="end_date"
+                    class="form-control"
+                    value="{{ end_date }}"
+                >
+            </div>
+
+            <div class="col-md-2 d-flex align-items-end">
+                <button class="btn btn-primary w-100">
+                    Apply
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h5>Excel Report</h5>
+
+                <p class="text-muted">
+                    Download enquiries and quotations
+                    in spreadsheet format.
+                </p>
+
+                <a
+                    href="{% url 'export_excel_report' %}?start_date={{ start_date|urlencode }}&end_date={{ end_date|urlencode }}"
+                    class="btn btn-success w-100"
+                >
+                    Download Excel
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h5>PDF Report</h5>
+
+                <p class="text-muted">
+                    Download a printable business report.
+                </p>
+
+                <a
+                    href="{% url 'export_pdf_report' %}?start_date={{ start_date|urlencode }}&end_date={{ end_date|urlencode }}"
+                    class="btn btn-danger w-100"
+                >
+                    Download PDF
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h5>CSV Report</h5>
+
+                <p class="text-muted">
+                    Download enquiry records as a CSV file.
+                </p>
+
+                <a
+                    href="{% url 'export_csv_report' %}?start_date={{ start_date|urlencode }}&end_date={{ end_date|urlencode }}"
+                    class="btn btn-outline-success w-100"
+                >
+                    Download CSV
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

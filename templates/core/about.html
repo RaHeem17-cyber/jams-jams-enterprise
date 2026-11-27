@@ -1,0 +1,149 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us | Jams & Jams Global Services{% endblock %}
+
+{% block content %}
+
+<!-- About Hero -->
+<section class="about-hero">
+    <div class="container">
+        <span class="section-label">WHO WE ARE</span>
+
+        <h1>Crafting Spaces With
+            <span>Precision & Creativity</span>
+        </h1>
+
+        <p>
+            Where creativity meets craftsmanship.
+            We bring innovative aluminium and glass solutions
+            to modern spaces.
+        </p>
+    </div>
+</section>
+
+
+<!-- Company Introduction -->
+<section class="about-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <div class="about-image-frame">
+                    <img
+                        src="{% get_media_prefix %}services/Modern_Glass_Conference_Room.png"
+                        alt="Contemporary glass office partition and conference room"
+                    >
+                    <div class="about-image-caption">
+                        <span>JAMS &amp; JAMS</span>
+                        <span>Design | Fabrication | Installation</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="about-intro-copy">
+                    <span class="section-label">ABOUT OUR COMPANY</span>
+
+                    <h2>Building More Than Just Structures</h2>
+
+                    <p>
+                        Jams & Jams Global Services is a Lagos-based
+                        aluminium and glass fabrication company
+                        committed to delivering innovative and
+                        carefully crafted solutions.
+                    </p>
+
+                    <p>
+                        We combine modern designs, technical expertise
+                        and attention to detail to create solutions
+                        tailored to our clients' needs.
+                    </p>
+
+                    <p>
+                        From the initial concept to final installation,
+                        we value collaboration, clear communication
+                        and quality workmanship.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Company Values -->
+<section class="values-section">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="section-label">WHAT GUIDES US</span>
+            <h2>Our Commitment</h2>
+            <p>
+                The principles behind the way we approach
+                every project.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="value-card">
+                    <span class="value-card-index" aria-hidden="true">01</span>
+                    <h4>Quality</h4>
+                    <p>
+                        We focus on quality materials,
+                        careful workmanship and attention
+                        to detail.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="value-card">
+                    <span class="value-card-index" aria-hidden="true">02</span>
+                    <h4>Innovation</h4>
+                    <p>
+                        We embrace modern designs and
+                        tailored solutions for different
+                        spaces and requirements.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="value-card">
+                    <span class="value-card-index" aria-hidden="true">03</span>
+                    <h4>Client Satisfaction</h4>
+                    <p>
+                        We value collaboration, communication
+                        and delivering solutions that meet
+                        client expectations.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Call To Action -->
+<section class="about-cta">
+    <div class="container text-center">
+        <h2>Let's Create Something Exceptional</h2>
+
+        <p>
+            Have a project in mind? Let's discuss
+            how we can bring your ideas to life.
+        </p>
+
+        <a href="{% url 'service_list' %}" class="btn btn-gold">
+            Explore Our Services
+        </a>
+    </div>
+</section>
+
+{% endblock %}

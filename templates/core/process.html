@@ -1,0 +1,126 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Our Process | Jams & Jams Global Services{% endblock %}
+
+{% block content %}
+
+<section class="process-hero">
+    <div class="container text-center">
+        <span class="section-label">HOW WE WORK</span>
+
+        <h1>From Concept to <span>Completion</span></h1>
+
+        <p>
+            Every project follows a carefully considered
+            process designed around quality, precision
+            and client satisfaction.
+        </p>
+    </div>
+</section>
+
+
+<section class="process-section">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="section-label">OUR WORKFLOW</span>
+            <h2>Six Steps. One Commitment to Quality.</h2>
+        </div>
+
+        <div class="process-timeline">
+
+            <div class="process-step">
+                <div class="process-number">01</div>
+                <div class="process-content">
+                    <h3>Concept Creation</h3>
+                    <p>
+                        We begin by understanding the client's
+                        requirements and developing a concept
+                        that reflects the intended design and
+                        project needs.
+                    </p>
+                </div>
+            </div>
+
+            <div class="process-step">
+                <div class="process-number">02</div>
+                <div class="process-content">
+                    <h3>Fabrication</h3>
+                    <p>
+                        The approved concept moves into
+                        fabrication, where materials are
+                        prepared and shaped for the project.
+                    </p>
+                </div>
+            </div>
+
+            <div class="process-step">
+                <div class="process-number">03</div>
+                <div class="process-content">
+                    <h3>Assembly</h3>
+                    <p>
+                        Fabricated components are brought
+                        together with attention to alignment,
+                        fit and detail.
+                    </p>
+                </div>
+            </div>
+
+            <div class="process-step">
+                <div class="process-number">04</div>
+                <div class="process-content">
+                    <h3>Checks and Control</h3>
+                    <p>
+                        We carry out checks and quality
+                        control to assess the work before
+                        installation.
+                    </p>
+                </div>
+            </div>
+
+            <div class="process-step">
+                <div class="process-number">05</div>
+                <div class="process-content">
+                    <h3>Installation</h3>
+                    <p>
+                        The finished work is installed
+                        with care, bringing the planned
+                        solution into the client's space.
+                    </p>
+                </div>
+            </div>
+
+            <div class="process-step">
+                <div class="process-number">06</div>
+                <div class="process-content">
+                    <h3>After-Sale Support</h3>
+                    <p>
+                        Our relationship with the client
+                        continues beyond installation
+                        through after-sale support.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="about-cta">
+    <div class="container text-center">
+        <h2>Ready to Start Your Project?</h2>
+
+        <p>
+            Explore our services and let's discuss
+            your requirements.
+        </p>
+
+        <a href="{% url 'service_list' %}" class="btn btn-gold">
+            View Our Services
+        </a>
+    </div>
+</section>
+
+{% endblock %}

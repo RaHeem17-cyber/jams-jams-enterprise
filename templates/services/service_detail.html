@@ -1,0 +1,154 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+    {{ service.name }} | Jams & Jams Global Services
+{% endblock %}
+
+{% block content %}
+
+<!-- Service Hero -->
+<section class="service-detail-hero">
+
+    <div class="container">
+
+        <nav class="service-breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="{% url 'service_list' %}">Services</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{{ service.name }}</span>
+        </nav>
+
+        <div class="service-detail-hero-copy">
+            <span class="service-detail-eyebrow">JAMS &amp; JAMS | OUR SERVICES</span>
+            <h1>{{ service.name }}</h1>
+
+            <p>
+                Discover our {{ service.name|lower }}
+                solutions at Jams &amp; Jams Global Services.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Service Information -->
+<section class="service-detail-section">
+
+    <div class="container">
+
+        <div class="row g-5 align-items-center">
+
+            <div class="col-lg-6">
+
+                <div class="service-detail-media">
+                    {% if service.image %}
+                        <img
+                            src="{{ service.image.url }}"
+                            alt="{{ service.name }}"
+                            class="service-detail-image"
+                        >
+                    {% else %}
+                        <div class="service-detail-placeholder">
+                            <span>{{ service.name }}</span>
+                        </div>
+                    {% endif %}
+                    <span class="service-detail-media-label">Jams &amp; Jams</span>
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-6">
+
+                <div class="service-detail-copy">
+                    <span class="service-detail-kicker">MADE FOR YOUR SPACE</span>
+                    <h2>{{ service.name }}</h2>
+
+                    <div class="service-detail-description">
+                        {{ service.description|linebreaks }}
+                    </div>
+
+                    <a href="{% url 'request_quote' %}" class="service-quote-link">
+                        <span>Request a Quote</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Related Services -->
+<section class="related-services py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-4">
+            <span class="section-label">MORE TO EXPLORE</span>
+            <h2>Explore Related Services</h2>
+
+            <p>
+                Discover more solutions from Jams & Jams.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            {% for related in related_services %}
+
+                <div class="col-md-4">
+
+                    <article class="service-card related-service-card h-100">
+
+                        {% if related.image %}
+                            <img
+                                src="{{ related.image.url }}"
+                                alt="{{ related.name }}"
+                                class="img-fluid"
+                            >
+                        {% else %}
+                            <div class="related-service-placeholder">
+                                <span>{{ related.name }}</span>
+                            </div>
+                        {% endif %}
+
+                        <div class="related-service-card-body">
+
+                            <h5>{{ related.name }}</h5>
+
+                            <a class="related-service-link" href="{% url 'service_detail' related.slug %}">
+                                <span>Learn more</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            {% empty %}
+
+                <p class="text-center">
+                    More services will be available soon.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

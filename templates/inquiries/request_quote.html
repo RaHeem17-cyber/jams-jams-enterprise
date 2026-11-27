@@ -1,0 +1,109 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Request a Quote | Jams & Jams Global Services{% endblock %}
+
+{% block content %}
+
+<section class="inquiry-hero quote-hero">
+    <div class="container">
+        <span class="section-label">LET'S WORK TOGETHER</span>
+
+        <h1>Request a Project Quote</h1>
+
+        <p>
+            Tell us what you have in mind.
+            Share your project requirements and
+            we'll be able to review your enquiry.
+        </p>
+    </div>
+</section>
+
+<section class="inquiry-section quote-section">
+    <div class="container">
+
+        <div class="row g-5 align-items-start">
+            <div class="col-lg-5">
+                <aside class="quote-aside">
+                    <span class="quote-aside-label">A GOOD PLACE TO START</span>
+                    <h2>Tell us about your project.</h2>
+                    <p>
+                        Share a few details so we can understand what
+                        you need and which service you are interested in.
+                    </p>
+
+                    <div class="quote-checklist">
+                        <div>
+                            <span>01</span>
+                            <p>Your contact details</p>
+                        </div>
+                        <div>
+                            <span>02</span>
+                            <p>The service you need</p>
+                        </div>
+                        <div>
+                            <span>03</span>
+                            <p>Your project requirements</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="col-lg-7">
+
+                <div class="inquiry-form-card quote-form-card">
+
+                    <span class="quote-form-kicker">PROJECT ENQUIRY</span>
+                    <h2>Project Information</h2>
+
+                    <p class="text-muted">
+                        Please provide your contact details
+                        and select the service you're interested in.
+                    </p>
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-success" role="status">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="POST" class="quote-form">
+                        <div hidden>{% csrf_token %}</div>
+
+                        {% for field in form %}
+                            <div class="quote-field quote-field-{{ field.name }}">
+
+                                <label class="form-label"
+                                       for="{{ field.id_for_label }}">
+                                    {{ field.label }}
+                                </label>
+
+                                {{ field }}
+
+                                {% for error in field.errors %}
+                                    <div class="quote-field-error">
+                                        {{ error }}
+                                    </div>
+                                {% endfor %}
+
+                            </div>
+                        {% endfor %}
+
+                        <button type="submit" class="btn btn-gold quote-submit">
+                            <span>Submit Quote Request</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

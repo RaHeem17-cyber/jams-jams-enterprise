@@ -1,0 +1,109 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Admin Dashboard | Jams & Jams{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+
+        <div class="sidebar-brand">
+            <h4>JAMS & JAMS</h4>
+            <small>Administration</small>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="{% url 'dashboard_home' %}">
+                Overview
+            </a>
+
+      {% if perms.services.view_service %}
+<a href="{% url 'dashboard_service_list' %}">
+    Services Management
+</a>
+{% endif %}
+
+{% if perms.projects.view_project %}
+<a href="{% url 'dashboard_project_list' %}">
+    Projects Management
+</a>
+{% endif %}
+
+{% if perms.inquiries.view_inquiry %}
+<a href="{% url 'dashboard_inquiry_list' %}">
+    Customer Inquiries
+</a>
+{% endif %}
+
+{% if perms.inquiries.view_quotation %}
+<a href="{% url 'dashboard_quotation_list' %}">
+    Quotations
+</a>
+{% endif %}
+
+{% if perms.inquiries.view_inquiry and perms.inquiries.view_quotation %}
+    <a href="{% url 'dashboard_reports' %}">
+        Reports & Analytics
+    </a>
+{% endif %}
+
+{% if user.is_superuser %}
+<a href="{% url 'dashboard_staff_list' %}">
+    Staff Management
+</a>
+{% endif %}
+
+
+
+        </nav>
+
+        <div class="sidebar-logout">
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+            <div>
+                <h5>Administration Dashboard</h5>
+                <small>Welcome, {{ request.user.username }}</small>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            {% block dashboard_content %}
+            {% endblock %}
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

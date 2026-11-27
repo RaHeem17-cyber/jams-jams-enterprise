@@ -1,0 +1,92 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+{{ project.title }} | Jams & Jams Global Services
+{% endblock %}
+
+{% block content %}
+
+<section class="project-detail-hero">
+    <div class="container">
+        <nav class="project-breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'project_list' %}">All Projects</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{{ project.title }}</span>
+        </nav>
+
+        <span class="project-detail-eyebrow">PROJECT SHOWCASE</span>
+        <h1>{{ project.title }}</h1>
+        <div class="project-detail-hero-meta">
+            <span>{{ project.location }}</span>
+            {% if project.completion_date %}
+                <span>Completed {{ project.completion_date|date:"F Y" }}</span>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="project-detail-section">
+    <div class="container">
+        <div class="row g-4 g-xl-5 align-items-start">
+            <div class="col-lg-7">
+                <div class="project-detail-media">
+                {% if project.image %}
+                    <img
+                        src="{{ project.image.url }}"
+                        alt="{{ project.title }}"
+                        class="project-detail-image"
+                    >
+                {% else %}
+                    <div class="project-placeholder detail-placeholder">
+                        <span>{{ project.title }}</span>
+                    </div>
+                {% endif %}
+                    <span class="project-detail-media-label">PROJECT IMAGE</span>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <aside class="project-details-card">
+                    <span class="project-card-eyebrow">PROJECT DETAILS</span>
+                    <h2>About This Project</h2>
+                    <p class="project-overview">{{ project.description }}</p>
+
+                    <div class="project-detail-facts">
+                        <div>
+                            <span>Location</span>
+                            <strong>{{ project.location }}</strong>
+                        </div>
+                        {% if project.completion_date %}
+                            <div>
+                                <span>Completed</span>
+                                <strong>{{ project.completion_date|date:"F Y" }}</strong>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="project-services-block">
+                        <h3>Services Involved</h3>
+                        <ul class="project-services">
+                            {% for service in project.services.all %}
+                                <li>{{ service.name }}</li>
+                            {% empty %}
+                                <li>Service information not available.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <a
+                        href="mailto:jamsandjamsglobalservices@gmail.com"
+                        class="project-discuss-link"
+                    >
+                        <span>Discuss a Similar Project</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </aside>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

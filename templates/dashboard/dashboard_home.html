@@ -1,0 +1,323 @@
+
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}
+    Administration Dashboard | Jams & Jams
+{% endblock %}
+
+{% block dashboard_content %}
+
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-6 col-xl-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <p class="text-muted mb-1">Total Enquiries</p>
+                <h3>{{ total_inquiries }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <p class="text-muted mb-1">New Enquiries</p>
+                <h3>{{ new_inquiries }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <p class="text-muted mb-1">Total Quotations</p>
+                <h3>{{ total_quotations }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <p class="text-muted mb-1">Accepted Quotations</p>
+                <h3>{{ accepted_quotations }}</h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-4 mb-4">
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h5>Monthly Enquiries</h5>
+                <canvas id="monthlyInquiryChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h5>Enquiry Status Breakdown</h5>
+                <canvas id="inquiryStatusChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <h5>Accepted Quotation Value</h5>
+        <h3>
+            ₦{{ accepted_quotation_value|floatformat:2 }}
+        </h3>
+        <p class="text-muted mb-0">
+            Combined value of all accepted quotations.
+        </p>
+    </div>
+</div>
+
+
+<section class="dashboard-section py-5">
+
+    <div class="container">
+
+        <div class="dashboard-heading mb-5">
+
+            <h1>Administration Dashboard</h1>
+
+            <p>
+                Welcome back, {{ request.user.username }}.
+                Here's an overview of your business website.
+            </p>
+
+        </div>
+
+
+        <!-- Statistics -->
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-card">
+                    <h6>Total Services</h6>
+                    <h2>{{ total_services }}</h2>
+                    <small>Services in the database</small>
+                </div>
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-card">
+                    <h6>Active Services</h6>
+                    <h2>{{ active_services }}</h2>
+                    <small>Currently published</small>
+                </div>
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-card">
+                    <h6>Total Projects</h6>
+                    <h2>{{ total_projects }}</h2>
+                    <small>Portfolio records</small>
+                </div>
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-card">
+                    <h6>Total Customers</h6>
+                    <h2>{{ total_customers }}</h2>
+                    <small>Customer records</small>
+                </div>
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-card">
+                    <h6>Total Enquiries</h6>
+                    <h2>{{ total_inquiries }}</h2>
+                    <small>All customer enquiries</small>
+                </div>
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-card">
+                    <h6>New Enquiries</h6>
+                    <h2>{{ new_inquiries }}</h2>
+                    <small>Awaiting attention</small>
+                </div>
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-card">
+                    <h6>Quotations</h6>
+                    <h2>{{ total_quotations }}</h2>
+                    <small>Quotation records</small>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Recent Enquiries -->
+
+        <div class="dashboard-table-card mt-5">
+
+            <h4>Recent Customer Enquiries</h4>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover">
+
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Service</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for inquiry in recent_inquiries %}
+
+                        <tr>
+
+                            <td>
+                                {{ inquiry.customer.full_name }}
+                            </td>
+
+                            <td>
+                                {{ inquiry.service|default:"Not specified" }}
+                            </td>
+
+                            <td>
+                                {{ inquiry.get_inquiry_type_display }}
+                            </td>
+
+                            <td>
+                                {{ inquiry.get_status_display }}
+                            </td>
+
+                            <td>
+                                {{ inquiry.created_at|date:"d M Y" }}
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="5" class="text-center">
+                                No enquiries have been received yet.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+{{ monthly_labels|json_script:"monthly-labels" }}
+{{ monthly_inquiries|json_script:"monthly-inquiries" }}
+
+{{ inquiry_status_labels|json_script:"status-labels" }}
+{{ inquiry_status_counts|json_script:"status-counts" }}
+
+<script>
+    const monthlyLabels = JSON.parse(
+        document.getElementById('monthly-labels').textContent
+    );
+
+    const monthlyCounts = JSON.parse(
+        document.getElementById('monthly-inquiries').textContent
+    );
+
+    const statusLabels = JSON.parse(
+        document.getElementById('status-labels').textContent
+    );
+
+    const statusCounts = JSON.parse(
+        document.getElementById('status-counts').textContent
+    );
+
+    new Chart(document.getElementById('monthlyInquiryChart'), {
+        type: 'bar',
+        data: {
+            labels: monthlyLabels,
+            datasets: [{
+                label: 'Enquiries',
+                data: monthlyCounts,
+                backgroundColor: '#c9a227',
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+
+    new Chart(document.getElementById('inquiryStatusChart'), {
+        type: 'doughnut',
+        data: {
+            labels: statusLabels,
+            datasets: [{
+                data: statusCounts,
+                backgroundColor: [
+                    '#c9a227',
+                    '#1f4e79',
+                    '#198754',
+                    '#dc3545',
+                    '#6c757d'
+                ]
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+</script>
+
+
+{% endblock %}
+
+
+{% if user.is_authenticated %}
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline-danger">
+            Logout
+        </button>
+    </form>
+{% endif %}
