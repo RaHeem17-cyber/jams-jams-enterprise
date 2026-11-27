@@ -53,6 +53,10 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
+CSRF_TRUSTED_ORIGINS = [
+    'https://web-production-e48d692a.up.railway.app',
+]
+
 
 # Application definition
 
