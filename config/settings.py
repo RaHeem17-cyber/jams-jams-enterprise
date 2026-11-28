@@ -75,6 +75,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+	'anymail',
 ]
 
 MIDDLEWARE = [
@@ -207,21 +209,15 @@ LOGOUT_REDIRECT_URL = 'home'
 # =====================================
 
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
-        'OPTIONS': {
-            'host': 'smtp.gmail.com',
-            'port': 587,
-            'use_tls': True,
-            'username': os.getenv('EMAIL_HOST_USER'),
-            'password': os.getenv('EMAIL_HOST_PASSWORD'),
-            'timeout': 10,
-        },
-    },
+
+# EMAIL CONFIGURATION
+
+EMAIL_BACKEND = 'anymail.backends.resend.EmailBackend'
+
+ANYMAIL = {
+    'RESEND_API_KEY': os.getenv('RESEND_API_KEY'),
 }
 
-DEFAULT_FROM_EMAIL = os.getenv('EMAIL_HOST_USER')
+DEFAULT_FROM_EMAIL = 'Jams & Jams <onboarding@resend.dev>'
 
 COMPANY_EMAIL = os.getenv('COMPANY_EMAIL')
-
