@@ -20,7 +20,7 @@ urlpatterns = [
 
     # Inquiries
     path('inquiries/', views.inquiry_management, name='dashboard_inquiry_list'),
-    path('inquiries/<int:pk>/', views.inquiry_detail, name='dashboard_inquiry_detail'),
+    path('inquiries/<int:inquiry_id>/',views.inquiry_detail,name='dashboard_inquiry_detail'),
 
     # Quotations
     path('quotations/', views.quotation_management, name='dashboard_quotation_list'),
